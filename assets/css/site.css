@@ -411,3 +411,7 @@ a.card.cert .more{padding-top:16px}
 @keyframes tool-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 @media (prefers-reduced-motion:reduce){.tool-ico{animation:none}.tool,.tool-ico svg,.lm{transition:none}}
 @media (max-width:560px){.tools{grid-template-columns:1fr 1fr}.tool{padding:12px;gap:10px}.tool-ico{width:40px;height:40px}.tool-txt b{font-size:.84rem}}
+.ty-check{width:72px;height:72px;margin:0 auto 22px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--grad);box-shadow:0 12px 30px rgba(11,127,192,.3);animation:ty-pop .5s cubic-bezier(.2,1.4,.4,1) both}
+.ty-check svg{width:34px;height:34px}
+@keyframes ty-pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.ty-check{animation:none}}
