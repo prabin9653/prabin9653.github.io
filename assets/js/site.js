@@ -77,7 +77,14 @@
     fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
       .then(function (r) { return r.json().catch(function () { return {}; }); })
       .then(function (res) {
-        if (res && res.success) { location.href = '/thank-you/'; return; }
+        if (res && res.success) {
+          // Tell Google Tag Manager about the lead, then go to the thank-you page
+          var done = false, go = function () { if (!done) { done = true; location.href = '/thank-you/'; } };
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({ event: 'generate_lead', form_id: 'contact', lead_service: f('service').value, eventCallback: go, eventTimeout: 1500 });
+          setTimeout(go, 1600);
+          return;
+        }
         throw new Error('send failed');
       })
       .catch(function () {
