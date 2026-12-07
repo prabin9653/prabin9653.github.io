@@ -358,3 +358,12 @@ textarea{min-height:140px;resize:vertical}
   .foot-grid{grid-template-columns:1fr}
   .kpis{grid-template-columns:1fr 1fr}
 }
+
+/* ---------- Paid campaign activity bars ---------- */
+.hbars{display:grid;gap:14px;margin-top:10px}
+.hbars div{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center}
+.hbars span{grid-column:1/-1;font-size:.85rem;font-weight:500;color:var(--muted)}
+.hbars i{height:14px;border-radius:4px;background:var(--grad);min-width:8px}
+.hbars b{font:600 .9rem/1 var(--font-m);color:var(--cyan)}
+.organic-note{margin-top:28px;display:flex;justify-content:space-between;align-items:center;gap:24px}
+@media (max-width:860px){.organic-note{flex-direction:column;align-items:flex-start}}
