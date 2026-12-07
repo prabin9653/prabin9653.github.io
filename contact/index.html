@@ -132,22 +132,27 @@
       <li><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><div><small>Availability</small>Open to freelance &amp; remote international work</div></li>
     </ul>
   </div>
-  <form class="panel" action="https://formsubmit.co/mr.binpra@gmail.com" method="POST">
-    <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <input type="hidden" name="_subject" value="New portfolio enquiry">
-    <input type="hidden" name="_template" value="table">
-    <input type="hidden" name="_captcha" value="false">
-    <input type="hidden" name="_next" value="https://prabin96.com.np/thank-you/">
+  <form class="panel" id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+    <input type="hidden" name="access_key" value="ff9a8502-aeaa-4c9c-bb6e-65c92325b35e">
+    <input type="hidden" name="subject" value="New portfolio enquiry">
+    <input type="hidden" name="from_name" value="prabin96.com.np">
+    <input type="hidden" name="redirect" value="https://prabin96.com.np/thank-you/">
+    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="form-grid">
       <div class="field"><label for="f-name">Full name *</label><input id="f-name" name="name" required autocomplete="name"></div>
       <div class="field"><label for="f-email">Email address *</label><input id="f-email" type="email" name="email" required autocomplete="email"></div>
       <div class="field"><label for="f-phone">Phone number</label><input id="f-phone" type="tel" name="phone" autocomplete="tel"></div>
       <div class="field"><label for="f-web">Website</label><input id="f-web" type="url" name="website" placeholder="https://"></div>
       <div class="field full"><label for="f-svc">I’m interested in *</label><select id="f-svc" name="service" required><option value="">Choose a service</option><option value="local-seo-aio">Local SEO & AIO</option><option value="aeo-geo">AEO & GEO</option><option value="social-media-marketing">Social Media Marketing</option><option value="google-ads">Google Ads / paid campaigns</option><option value="email-marketing">Email marketing</option><option value="other">Something else</option></select></div>
-      <div class="field full"><label for="f-subj">Subject *</label><input id="f-subj" name="enquiry_subject" required></div>
+      <div class="field full"><label for="f-subj">Subject *</label><input id="f-subj" name="enquiry" required></div>
       <div class="field full"><label for="f-msg">Message *</label><textarea id="f-msg" name="message" required placeholder="Tell me about your business, goals and timeline."></textarea></div>
     </div>
     <button class="btn btn-primary" type="submit" style="margin-top:18px">Send message →</button>
+    <div class="form-error" role="alert" hidden>
+      <strong>Sorry, your message couldn’t be sent just now.</strong>
+      <p>Please reach me directly instead. Your message is still in the form above.</p>
+      <div class="btn-row"><a class="btn btn-primary" data-mailto href="mailto:mr.binpra@gmail.com">Email it to me</a><a class="btn btn-ghost" href="https://wa.me/9779849688899" target="_blank" rel="noopener">WhatsApp me</a></div>
+    </div>
     <p class="form-note">Your details are only used to reply to your enquiry.</p>
   </form>
 </div></section>

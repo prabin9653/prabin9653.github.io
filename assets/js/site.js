@@ -58,3 +58,34 @@
   var y = document.querySelector('[data-year]');
   if (y) y.textContent = new Date().getFullYear();
 })();
+
+// Contact form: send via Web3Forms; on any failure, offer email/WhatsApp so the enquiry isn't lost
+(function () {
+  var form = document.getElementById('contact-form');
+  if (!form || !window.fetch) return;
+  var btn = form.querySelector('button[type="submit"]');
+  var err = form.querySelector('.form-error');
+  var f = function (n) { return form.elements[n]; };
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (f('botcheck') && f('botcheck').checked) return;
+    var data = new FormData(form);
+    var svc = f('service').options[f('service').selectedIndex].text;
+    data.set('subject', 'New enquiry: ' + svc + ' — ' + (f('name').value || 'website visitor'));
+    data.set('replyto', f('email').value);
+    btn.disabled = true; var label = btn.textContent; btn.textContent = 'Sending…'; err.hidden = true;
+    fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+      .then(function (r) { return r.json().catch(function () { return {}; }); })
+      .then(function (res) {
+        if (res && res.success) { location.href = '/thank-you/'; return; }
+        throw new Error('send failed');
+      })
+      .catch(function () {
+        var body = 'Name: ' + f('name').value + '\nPhone: ' + f('phone').value + '\nWebsite: ' + f('website').value +
+                   '\nService: ' + svc + '\n\n' + f('message').value;
+        err.querySelector('[data-mailto]').href = 'mailto:' + 'mr.binpra@gmail.com' +
+          '?subject=' + encodeURIComponent(f('enquiry').value || 'Website enquiry') + '&body=' + encodeURIComponent(body);
+        err.hidden = false; btn.disabled = false; btn.textContent = label;
+      });
+  });
+})();
