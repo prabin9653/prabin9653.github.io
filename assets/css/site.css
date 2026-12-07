@@ -387,3 +387,6 @@ textarea{min-height:140px;resize:vertical}
 .shot figcaption{font-size:.8rem;color:var(--faint);margin-top:8px}
 @media (max-width:860px){.hero-photo{margin:10px auto 40px;justify-self:center}.fs-1{left:-8px}.fs-2{right:-8px;top:16%}}
 @media (max-width:560px){.float-stat{padding:9px 12px}.float-stat b{font-size:1.1rem}.alt-tag{display:none}}
+.shots-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;align-items:start}
+.shots-grid .shot{margin:0}
+.shots-grid .shot:first-child{grid-column:1/-1;max-width:560px}
