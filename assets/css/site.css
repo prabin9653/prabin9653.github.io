@@ -391,3 +391,8 @@ textarea{min-height:140px;resize:vertical}
 .shots-grid .shot{margin:0}
 .shots-grid .shot:first-child{grid-column:1/-1;max-width:560px}
 @media (min-width:861px){.job .nums.six{grid-template-columns:repeat(3,1fr)}}
+.cert .cert-list{margin-bottom:18px}
+.cert-list a{color:var(--muted);text-decoration:none}
+.cert-list a:hover{color:var(--cyan);text-decoration:underline}
+.cert-list a span{color:var(--cyan);font-size:.8em}
+a.card.cert .more{padding-top:16px}
