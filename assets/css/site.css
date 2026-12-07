@@ -396,3 +396,18 @@ textarea{min-height:140px;resize:vertical}
 .cert-list a:hover{color:var(--cyan);text-decoration:underline}
 .cert-list a span{color:var(--cyan);font-size:.8em}
 a.card.cert .more{padding-top:16px}
+
+/* ---------- Tools I use ---------- */
+.tools{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:14px}
+.tool{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.js .tool.reveal{transition-delay:calc(var(--i) * 45ms)}
+.tool:hover{transform:translateY(-4px);border-color:var(--b);box-shadow:0 10px 26px color-mix(in srgb,var(--b) 22%,transparent)}
+.tool-ico{flex:none;width:46px;height:46px;border-radius:12px;background:#fff;border:1px solid rgba(16,24,40,.08);display:grid;place-items:center;animation:tool-float 4.5s ease-in-out infinite;animation-delay:calc(var(--i) * -0.37s)}
+.tool-ico svg{width:26px;height:26px;transition:transform .35s ease}
+.tool:hover .tool-ico svg,.tool:hover .lm{transform:scale(1.15) rotate(-6deg)}
+.lm{width:28px;height:28px;border-radius:7px;color:#fff;display:grid;place-items:center;font:700 .72rem/1 var(--font-d);letter-spacing:-.02em;transition:transform .35s ease}
+.tool-txt b{display:block;font:600 .92rem/1.25 var(--font-d)}
+.tool-txt small{font-size:.76rem;color:var(--faint)}
+@keyframes tool-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.tool-ico{animation:none}.tool,.tool-ico svg,.lm{transition:none}}
+@media (max-width:560px){.tools{grid-template-columns:1fr 1fr}.tool{padding:12px;gap:10px}.tool-ico{width:40px;height:40px}.tool-txt b{font-size:.84rem}}
